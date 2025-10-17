@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>After School Routine Quiz - Tutor P’Franck</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #e1f5fe, #f3e5f5);
+    margin: 0;
+    padding: 80px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: #555;
+}
+.fixed-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #b3e5fc, #f8bbd0);
+    color: #4A148C;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    letter-spacing: 1px;
+}
+h1 {
+    text-align: center;
+    color: #885D95;
+    padding: 30px 20px 10px;
+    margin-top: 0;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+}
+.quiz-container {
+    max-width: 600px;
+    width: 90%;
+    background: #ffffff;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); 
+    border: 1px solid #f0f0f0;
+}
+.question-text {
+    font-weight: 600;
+    font-size: 20px;
+    color: #6A4C9C;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+.choices button {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #f0f4f8;
+    color: #7B7B7B;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    font-size: 17px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+.choices button:hover {
+    background-color: #DDEBF7;
+    color: #555;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+#result {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+}
+#score {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 18px 35px;
+    border-radius: 15px;
+    background-color: #E8F5E9;
+    color: #4CAF50;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #d4e7d7;
+}
+.choices button.correct {
+    background-color: #C8E6C9;
+    color: #388E3C;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(56, 142, 60, 0.2);
+}
+.choices button.wrong {
+    background-color: #FFCDD2;
+    color: #D32F2F;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(211, 47, 47, 0.2);
+}
+</style>
+</head>
+<body>
+<div class="fixed-banner">After School Routine Quiz</div>
+<h1>Quiz for N'Papang</h1>
+<div class="quiz-container" id="quiz-container"></div>
+<div id="result"></div>
+<div id="score"></div>
+
+<script>
+const quizData = [
+  {question:"What time do you usually come home from school?",choices:["I come home from school at 6:30 p.m.","I comes home from school at 6:30 p.m.","I coming home from school at 6:30 p.m.","I am come home from school at 6:30 p.m."],answer:"I come home from school at 6:30 p.m."},
+  {question:"What do you do after you get home?",choices:["I take a shower and change into my pajamas.","I takes a shower and change into my pajamas.","I taking a shower and change into my pajamas.","I am take a shower and change into my pajamas."],answer:"I take a shower and change into my pajamas."},
+  {question:"Do you eat dinner with your family?",choices:["Yes, I eat dinner with my family.","Yes, I eats dinner with my family.","Yes, I eating dinner with my family.","Yes, I am eat dinner with my family."],answer:"Yes, I eat dinner with my family."},
+  {question:"What do you do after dinner?",choices:["I wash the dishes and help my mom clean the table.","I washes the dishes and help my mom clean the table.","I washing the dishes and help my mom clean the table.","I am wash the dishes and help my mom clean the table."],answer:"I wash the dishes and help my mom clean the table."},
+  {question:"Do you do your homework after dinner?",choices:["Yes, I do my homework for about one hour.","Yes, I does my homework for about one hour.","Yes, I doing my homework for about one hour.","Yes, I am do my homework for about one hour."],answer:"Yes, I do my homework for about one hour."},
+  {question:"What do you do in your free time before bed?",choices:["I watch TV or play on my phone for a while.","I watches TV or play on my phone for a while.","I watching TV or play on my phone for a while.","I am watch TV or play on my phone for a while."],answer:"I watch TV or play on my phone for a while."},
+  {question:"What time do you go to bed?",choices:["I go to bed at 9:30 p.m.","I goes to bed at 9:30 p.m.","I going to bed at 9:30 p.m.","I am go to bed at 9:30 p.m."],answer:"I go to bed at 9:30 p.m."}
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function loadQuestion(){
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  answered = false;
+
+  const q = quizData[currentQuestion];
+  const shuffledChoices = [...q.choices];
+  shuffleArray(shuffledChoices);
+
+  const questionTextEl = document.createElement("div");
+  questionTextEl.className = "question-text";
+  questionTextEl.innerText = `${currentQuestion + 1}. ${q.question}`;
+  container.appendChild(questionTextEl);
+
+  const choicesDiv = document.createElement("div");
+  choicesDiv.className = "choices";
+
+  shuffledChoices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.innerText = choice;
+    btn.onclick = () => checkAnswer(choice, btn);
+    choicesDiv.appendChild(btn);
+  });
+  container.appendChild(choicesDiv);
+}
+
+function checkAnswer(choice, clickedButton) {
+  if (answered) return;
+  answered = true;
+
+  const result = document.getElementById("result");
+  const allButtons = clickedButton.parentElement.querySelectorAll("button");
+  const correctAnswer = quizData[currentQuestion].answer;
+
+  if (choice === correctAnswer) {
+    result.innerText = "✅ ถูกต้อง! เก่งมากค่ะ";
+    result.style.color = "#4CAF50";
+    clickedButton.classList.add("correct");
+    score++;
+  } else {
+    result.innerText = `❌ ผิดค่ะ คำตอบที่ถูกคือ: ${correctAnswer}`;
+    result.style.color = "#D32F2F";
+    clickedButton.classList.add("wrong");
+    allButtons.forEach(btn => {
+      if (btn.innerText === correctAnswer) btn.classList.add("correct");
+    });
+  }
+
+  allButtons.forEach(btn => (btn.onclick = null));
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    setTimeout(() => {
+      result.innerText = "";
+      loadQuestion();
+    }, 2000);
+  } else {
+    setTimeout(() => {
+      document.getElementById("quiz-container").innerHTML = `<h2 style="text-align:center; color:#885D95;">จบควิซแล้วค่ะ!</h2>`;
+      result.innerText = "";
+      document.getElementById("score").innerText = `คะแนนของคุณ: ${score} / ${quizData.length}`;
+    }, 2000);
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
